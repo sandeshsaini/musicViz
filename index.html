@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="color-blob blob-1"></div>
+        <div class="color-blob blob-2"></div>
+        <div class="color-blob blob-3"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Left Column: Player -->
+        <div class="column left-column">
+            <!-- Removed 'anti-gravity' to fix the player in place -->
+            <div class="glass-player">
+                <div class="player-header">
+                    <h2>Sandy Circuit</h2>
+                    <p>Now Playing</p>
+                </div>
+                
+                <div class="vinyl-container">
+                    <div class="vinyl disc-spin">
+                        <div class="vinyl-center"></div>
+                    </div>
+                </div>
+                
+                <div class="track-info">
+                    <h3 class="track-title">Loading...</h3>
+                    <p class="track-artist">Please Wait</p>
+                </div>
+                
+                <div class="progress-wrapper">
+                    <span class="time current-time">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="time total-time">0:00</span>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn-control"><i class="fas fa-microphone"></i></button>
+                    <button class="btn-control"><i class="fas fa-step-backward"></i></button>
+                    <button class="btn-control play-btn"><i class="fas fa-play"></i></button>
+                    <button class="btn-control"><i class="fas fa-step-forward"></i></button>
+                    <label for="audio-upload" class="btn-control" style="cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Upload Songs">
+                        <i class="fas fa-upload"></i>
+                    </label>
+                    <input type="file" id="audio-upload" accept="audio/*" style="display: none;" multiple>
+                </div>
+                
+                <div class="playlist-container">
+                    <ul class="playlist">
+                        <!-- Playlist items dynamically rendered via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Visualizer -->
+        <div class="column right-column">
+            <div class="visualizer-container anti-gravity-delayed">
+                <canvas id="visualizer"></canvas>
+                <div class="visualizer-center">
+                    <i class="fas fa-music"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
